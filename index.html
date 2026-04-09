@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G5 ABM 11-2</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #081229;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, rgba(39, 106, 201, 0.22), transparent 28%),
+                  linear-gradient(180deg, #071625 0%, #061A38 48%, #0B244D 100%);
+      color: #eef4ff;
+    }
+
+    .slide {
+      width: min(1200px, calc(100% - 32px));
+      padding: 44px;
+      border-radius: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(5, 14, 34, 0.92);
+      box-shadow: 0 30px 80px rgba(1, 8, 29, 0.55);
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+      letter-spacing: -0.03em;
+      margin: 0 0 14px;
+      color: #f4fbff;
+      line-height: 1.05;
+    }
+
+    .hero p {
+      display: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: rgba(17, 33, 63, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 18px;
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(52, 130, 255, 0.24), transparent 55%);
+      top: -60px;
+      right: -60px;
+      pointer-events: none;
+    }
+
+    .card h2 {
+      font-size: 1.55rem;
+      margin: 0 0 12px;
+      color: #f6fbff;
+    }
+
+    .card p {
+      margin: 0;
+      color: #d7e4ff;
+      line-height: 1.75;
+      opacity: 0.95;
+    }
+
+    .icon-block {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #a9d4ff;
+      font-size: 1.35rem;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title span {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: capitalize;
+      color: #f6fbff;
+      opacity: 1;
+    }
+
+    .content-stack {
+      display: grid;
+      gap: 24px;
+    }
+
+    .topnav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 28px;
+      padding: 0 8px;
+    }
+
+    .topnav a {
+      color: #9bc7ff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .topnav a:hover,
+    .topnav a:focus {
+      background: rgba(131, 184, 255, 0.18);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .intro-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    @media (min-width: 760px) {
+      .intro-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .support-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      background: rgba(15, 31, 60, 0.8);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .support-table th,
+    .support-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .support-table th {
+      background: rgba(52, 130, 255, 0.1);
+      color: #83b8ff;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .support-table td {
+      color: #d7e4ff;
+    }
+
+    .support-table input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #eef4ff;
+      font-size: 0.9rem;
+    }
+
+    .support-table input:focus {
+      outline: none;
+      border-color: rgba(52, 130, 255, 0.5);
+      background: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <main class="slide">
+    <section class="hero">
+      <h1>Impacts of Artificial Intelligence (AI) to the Learning Capacity of a Student</h1>
+      <nav class="topnav">
+        <a href="#introduction">Introduction</a>
+        <a href="#purpose">Purpose</a>
+        <a href="#description">Description</a>
+        <a href="#support">Support</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </section>
+
+    <div class="content-stack">
+      <section id="introduction" class="card">
+        <div class="section-title"><span>Introduction</span></div>
+        <p>Artificial Intelligence (AI) is widely used in education, making learning faster and more convenient. However, it also raises concerns about its impact on students, AI may reduce students critical thinking  skills, independent problem-solving abilities, and engagement in the learning process. According to study of Popenici and Kerr (2017), while AI improves efficiency, excessive dependence can hinder cognitive development. Therefore, it is important to study its impact to find a balance and promote responsible and effective use of technology in education.</p>
+        <div class="intro-cards">
+          <article class="card" style="padding:24px; box-shadow:none; background: rgba(15, 31, 60, 0.95); border-color: rgba(255, 255, 255, 0.1);">
+            <div class="icon-block">🌟</div>
+            <h2>Vision</h2>
+            <p>To empower students to maximize the full potential of artificial intelligence in education while nurturing strong critical thinking, problem-solving, and independent learning skills, shaping a generation of responsible, digitally proficient learners who balance technological advancements with foundational cognitive development.</p>
+          </article>
+          <article class="card" style="padding:24px; box-shadow:none; background: rgba(15, 31, 60, 0.95); border-color: rgba(255, 255, 255, 0.1);">
+            <div class="icon-block">🚀</div>
+            <h2>Mission</h2>
+            <p>To provide students with clear and reliable information about the use of Artificial Intelligence in education, helping them understand both its benefits and limitations. This project aims to guide students in using AI responsibly as a tool that supports learning rather than replacing their own thinking. It also seeks to enhance students’ critical thinking, problem-solving, and decision-making skills while encouraging discipline, curiosity, and independence in a technology-driven world.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="purpose" class="card">
+        <div class="section-title"><span>Purpose</span></div>
+        <p>The purpose of this project is to analyze the effects of artificial intelligence on students’ learning capacity, particularly their critical thinking, problem-solving skills, and independence. It also aims to identify the negative effects of overdependence on AI, such as reduced effort and weaker memory, while recognizing its benefits when used properly.
+
+In addition, the project proposes a web-based platform that will guide students in using AI responsibly by providing guidelines, activities, and information that promote independent learning.
+
+Overall, the project encourages a balanced use of AI to help students become more responsible, disciplined, and effective learners.</p>
+      </section>
+
+      <section id="description" class="card">
+        <div class="section-title"><span>Description</span></div>
+        <p>This ICT project is an informative application about the impact of artificial intelligence on students’ learning capacity. It explains how AI is used in education, including tools that help students in academic tasks.
+
+The application presents the uses, advantages, and disadvantages of AI, highlighting both its benefits, such as efficiency and quick access to information, and its risks, like overdependence and reduced critical thinking.
+
+It also promotes responsible AI use and raises awareness about issues such as data privacy, ethics, and unequal access to technology.</p>
+      </section>
+
+      <section id="support" class="card">
+        <div class="section-title"><span>Support</span></div>
+        <p>In order to understand and analyze the impacts of Artificial Intelligence (AI) on the learning capacity of students, this project will conduct an in-depth study and awareness campaign with the help of ICT tools.</p>
+        <table class="support-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Estimated Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span>Internet Access</span></td>
+              <td><span>Php 1,500.00</span></td>
+            </tr>
+            <tr>
+              <td><span>Printed Materials</span></td>
+              <td><span>Php 150.00</span></td>
+            </tr>
+            <tr>
+              <td><span>Miscellaneous Expense</span></td>
+              <td><span>Php 500.00</span></td>
+            </tr>
+            <tr>
+              <td><span>Promotional/Marketing Materials (Digital)</span></td>
+              <td><span>Php 3,000.00 - Php 10,000.00</span></td>
+            </tr>
+            <tr>
+              <td><span>Developer Fees</span></td>
+              <td><span>Php 100,000.00</span></td>
+            </tr>
+            <tr>
+              <td><span>ICT/Technical Support</span></td>
+              <td><span>Php 15,000.00</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="contact" class="card">
+        <div class="section-title"><span>Contact Information</span></div>
+        <p>If there are further questions or suggestions regarding this project, you may contact the group via email or phone.
+            <br><br>
+            Email: <a href = "mailto:mgflores4801val@student.fatima.edu.ph">mgflores4801val@student.fatima.edu.ph</a>
+            <br>
+            Phone: <a href = "tel:0992 264 5601">0992 264 5601</a>
+        </p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
